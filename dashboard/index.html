@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="radar" aria-hidden="true"><span class="sweep"></span><span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tag">Protocols that record no token yet, ranked by what a launch would be worth at today's record — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model" id="model"></section>
+
+<section class="controls" aria-label="Filter and sort the board">
+  <input id="q" type="search" placeholder="Search name, category, chain…" aria-label="Search">
+  <select id="cat" aria-label="Category"></select>
+  <select id="chain" aria-label="Chain"></select>
+  <select id="tier" aria-label="Tier">
+    <option value="">Watchlist + off-watchlist</option>
+    <option value="watch">Watchlist only (≥$50M, no token recorded)</option>
+    <option value="early">Off-watchlist only</option>
+  </select>
+  <select id="sort" aria-label="Sort by">
+    <option value="rank">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7d growth</option>
+    <option value="age">Sort: oldest, no token</option>
+    <option value="name">Sort: name</option>
+  </select>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <table class="board" id="board">
+    <thead><tr>
+      <th class="num">#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th>
+      <th class="num">7d</th><th class="num">Age, no token</th><th class="num">Multiple</th>
+      <th class="num">Implied value</th><th></th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <button id="more" class="more" hidden>Show all rows</button>
+  <p class="empty" id="empty" hidden>No protocol matches that filter. Loosen it — the radar only ranks what the snapshot records.</p>
+</main>
+
+<section class="live" id="live"></section>
+
+<footer>
+  <p id="source"></p>
+  <p>“Records no token” is DefiLlama's record, not proof none exists. Implied value is this entry's claim about what a token would be worth <em>if</em> one launched at today's record — not a prediction that one will, and not financial advice. Farm plans are options, not allocations: no protocol here has promised anyone a token.</p>
+</footer>
+
+<div class="drawer-backdrop" id="backdrop" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Protocol detail"></aside>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
